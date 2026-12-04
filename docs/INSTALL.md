@@ -1,41 +1,41 @@
-# Инструкция по установке
+# Panduan instalasi
 
-Следуйте этим шагам для сборки и развертывания MCP-сервера Harmony.
+Ikuti langkah berikut untuk membangun dan menjalankan Harmony MCP Server.
 
-## Системные требования
+## Persyaratan sistem
 
-1. **Node.js**: Версия 18.0.0 или выше.
-2. **TypeScript**: Установлен глобально или как devDependency проекта.
-3. **Python 3.9+**: Для использования встроенного и внешнего Python API Harmony.
-4. **SQLite3**: Системный пакет для создания базы данных локального трекера.
-5. **Toon Boom Harmony Premium**: Версии 22 или 24, установленная на хосте.
+1. **Node.js**: versi 18.0.0 atau lebih baru.
+2. **TypeScript**: tersedia secara global atau sebagai devDependency project.
+3. **Python 3.9+**: untuk menggunakan Python API Harmony, baik dari dalam maupun luar aplikasi.
+4. **SQLite3**: paket sistem untuk database pelacak lokal.
+5. **Toon Boom Harmony Premium**: versi 22 atau 24, terpasang pada mesin host.
 
-## Первичная настройка
+## Penyiapan awal
 
-1. Перенесите кодовую базу в целевой рабочий каталог (например, `toonboom-harmony-mcp`).
-2. Установите npm-пакеты:
+1. Letakkan source code di direktori kerja yang diinginkan (misalnya, `toonboom-harmony-mcp`).
+2. Pasang paket npm:
    ```bash
    npm install
    ```
 
-## Сборка проекта
+## Build project
 
-Скомпилируйте исходные файлы TypeScript в JavaScript-код в папке `dist/`:
+Kompilasi file TypeScript menjadi JavaScript di folder `dist/`:
 ```bash
 npm run build
 ```
 
-## Тестирование работоспособности
+## Menjalankan test
 
-Запустите модульные тесты для проверки безопасности и правильности генерации Qt-скриптов:
+Jalankan unit test untuk memeriksa keamanan dan pembuatan Qt Script:
 ```bash
 npm test
 ```
 
-## Запуск MCP-сервера
+## Menjalankan MCP Server
 
-Запуск сервера вручную через стандартный ввод/вывод (stdio):
+Jalankan server secara manual melalui standard input/output (stdio):
 ```bash
 npm run start
 ```
-Сервер считывает входящие JSON-RPC 2.0 сообщения из stdin и выводит ответы в stdout.
+Server membaca pesan JSON-RPC 2.0 dari stdin dan menulis respons ke stdout.

@@ -1,33 +1,33 @@
-# Решение проблем (Troubleshooting)
+# Pemecahan masalah (Troubleshooting)
 
-Руководство по диагностике и решению типовых ошибок сервера автоматизации Harmony.
+Panduan untuk mendiagnosis dan mengatasi error umum pada server otomasi Harmony.
 
-## 1. Ошибка соединения с Control Center (`CONTROL_CENTER_UNREACHABLE`)
+## 1. Gagal terhubung ke Control Center (`CONTROL_CENTER_UNREACHABLE`)
 
-- **Причина**: Сервер удаленных сценариев Control Center не запущен на хосте базы данных или доступ к нему заблокирован.
-- **Решение**:
-  1. Убедитесь, что сервер запущен с помощью команды, полученной из `harmony.cc.start_script_server_command`.
-  2. Проверьте правильность значений переменных `HARMONY_CC_HOST` и `HARMONY_CC_PORT` в вашем файле `.env`.
-  3. Проверьте настройки брандмауэра и убедитесь, что порт `1234` открыт для входящих TCP-соединений.
+- **Penyebab**: Control Center script server belum berjalan pada host database atau koneksinya diblokir.
+- **Solusi**:
+  1. Pastikan server berjalan menggunakan perintah dari `harmony.cc.start_script_server_command`.
+  2. Periksa nilai `HARMONY_CC_HOST` dan `HARMONY_CC_PORT` di file `.env`.
+  3. Periksa firewall dan pastikan port `1234` menerima koneksi TCP masuk.
 
-## 2. Ошибка импорта библиотек Python (`PYTHON_API_UNAVAILABLE`)
+## 2. Library Python tidak dapat diimpor (`PYTHON_API_UNAVAILABLE`)
 
-- **Причина**: Модуль `ToonBoom.harmony` отсутствует в путях импорта Python.
-- **Решение**:
-  1. Проверьте переменную `HARMONY_PYTHON_PACKAGES` в файле `.env`. Она должна указывать на папку внутри установки Harmony, содержащую пакет `ToonBoom/harmony`.
-  2. Запустите `harmony.detect_installation` для просмотра автоматически определенных сервером путей.
-  3. Если вы используете виртуальное окружение Python, укажите путь к интерпретатору в переменной `PYTHON_BIN` (например, `PYTHON_BIN=/usr/local/bin/python3`).
+- **Penyebab**: Modul `ToonBoom.harmony` tidak ditemukan di jalur import Python.
+- **Solusi**:
+  1. Periksa `HARMONY_PYTHON_PACKAGES` di `.env`. Path harus mengarah ke folder dalam instalasi Harmony yang berisi paket `ToonBoom/harmony`.
+  2. Jalankan `harmony.detect_installation` untuk melihat path yang terdeteksi otomatis.
+  3. Jika memakai virtual environment Python, tentukan path interpreter melalui `PYTHON_BIN` (misalnya `PYTHON_BIN=/usr/local/bin/python3`).
 
-## 3. Ошибка безопасности пути (`PATH_NOT_ALLOWED`)
+## 3. Path ditolak oleh kontrol keamanan (`PATH_NOT_ALLOWED`)
 
-- **Причина**: Запрошенный файл или папка назначения находятся вне списка разрешенных корневых директорий.
-- **Решение**:
-  1. Добавьте необходимые каталоги в список через запятую в переменной `HARMONY_ALLOWED_ROOTS` вашего файла `.env`.
-  2. Убедитесь, что передаете абсолютные пути.
+- **Penyebab**: File atau direktori tujuan berada di luar root yang diizinkan.
+- **Solusi**:
+  1. Tambahkan direktori yang diperlukan, dipisahkan dengan koma, ke `HARMONY_ALLOWED_ROOTS` di `.env`.
+  2. Pastikan path yang dikirim berbentuk absolut.
 
-## 4. Истечение таймаута выполнения (`SCRIPT_TIMEOUT`)
+## 4. Eksekusi melewati batas waktu (`SCRIPT_TIMEOUT`)
 
-- **Причина**: Выполнение скрипта превысило заданное значение `HARMONY_SCRIPT_TIMEOUT_MS`.
-- **Решение**:
-  1. Увеличьте значение времени таймаута в файле `.env` (например, `HARMONY_SCRIPT_TIMEOUT_MS=30000` для 30 секунд).
-  2. Проверьте стабильность локального сетевого соединения с сервером базы данных.
+- **Penyebab**: Eksekusi script melebihi nilai `HARMONY_SCRIPT_TIMEOUT_MS`.
+- **Solusi**:
+  1. Tingkatkan timeout di `.env` (misalnya `HARMONY_SCRIPT_TIMEOUT_MS=30000` untuk 30 detik).
+  2. Periksa kestabilan koneksi jaringan lokal ke server database.

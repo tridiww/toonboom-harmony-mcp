@@ -1,22 +1,22 @@
-# Документация MCP-сервера Toon Boom Harmony
+# Dokumentasi Toon Boom Harmony MCP Server
 
-Добро пожаловать в документацию MCP-сервера (Model Context Protocol) для Toon Boom Harmony. Данный сервер предоставляет интеллектуальным агентам (например, Claude, ChatGPT) официальные инструменты автоматизации для управления базами данных Harmony Server и локальными сценами.
+Selamat datang di dokumentasi MCP server (Model Context Protocol) untuk Toon Boom Harmony. Server ini menyediakan tool otomasi bagi asisten AI seperti Claude dan ChatGPT untuk mengelola database Harmony Server dan scene lokal.
 
-## Содержание документации
+## Isi dokumentasi
 
-1. [Инструкция по установке](INSTALL.md)
-   - Пошаговое руководство по развертыванию сервера и его зависимостей.
-2. [Руководство по конфигурации](CONFIGURATION.md)
-   - Описание переменных окружения, автоматического обнаружения путей и переопределения настроек.
-3. [Правила безопасности](SECURITY.md)
-   - Описание мер безопасности: песочница путей, симуляция выполнения (dry-run) и токены подтверждения опасных операций.
-4. [Настройка автоматизации Harmony Server](HARMONY_SETUP.md)
-   - Инструкции по запуску сервера сценариев Control Center и конфигурации сетевых портов.
-5. [Справочник инструментов (Tools)](TOOLS.md)
-   - Полный перечень и форматы параметров всех MCP-инструментов, зарегистрированных на сервере.
-6. [Примеры интеграции](EXAMPLES.md)
-   - Настройка Claude Desktop, Cursor IDE и примеры вызовов сценариев.
-7. [Решение проблем (Troubleshooting)](TROUBLESHOOTING.md)
-   - Чек-лист исправления типовых ошибок (таймауты, блокировка портов, проблемы импорта библиотек).
-8. [Ограничения версий и совместимость](LIMITATIONS.md)
-   - Текущие границы функциональности, особенности JS-движка Harmony и методыcapability-detection.
+1. [Panduan instalasi](INSTALL.md)
+   - Langkah-langkah menyiapkan server dan dependensinya.
+2. [Panduan konfigurasi](CONFIGURATION.md)
+   - Variabel environment, deteksi path otomatis, dan penggantian konfigurasi.
+3. [Panduan keamanan](SECURITY.md)
+   - Sandbox path, simulasi eksekusi (dry-run), dan token konfirmasi untuk operasi berisiko.
+4. [Menyiapkan otomasi Harmony Server](HARMONY_SETUP.md)
+   - Menjalankan script server Control Center dan mengatur port jaringan.
+5. [Referensi tool](TOOLS.md)
+   - Daftar lengkap tool MCP yang terdaftar beserta format parameternya.
+6. [Contoh integrasi](EXAMPLES.md)
+   - Konfigurasi Claude Desktop dan Cursor IDE, beserta contoh pemanggilan script.
+7. [Pemecahan masalah](TROUBLESHOOTING.md)
+   - Checklist untuk mengatasi error umum seperti timeout, port terblokir, dan masalah import library.
+8. [Batasan versi dan kompatibilitas](LIMITATIONS.md)
+   - Batas fungsi saat ini, perilaku JavaScript engine Harmony, dan metode deteksi kapabilitas.

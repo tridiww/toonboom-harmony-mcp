@@ -4,38 +4,38 @@
 
 # Toon Boom Harmony MCP Server
 
-MCP-сервер (Model Context Protocol) промышленного уровня для автоматизации работы с Toon Boom Harmony и Harmony Server.
+Server MCP (Model Context Protocol) untuk mengotomatisasi Toon Boom Harmony dan Harmony Server dalam alur kerja produksi.
 
-## Архитектура и рабочий процесс
+## Arsitektur dan alur kerja
 
 <p align="center">
   <img src="docs/images/harmony_mcp_workflow_ui.png" alt="Toon Boom Harmony MCP Server Workflow" width="900"/>
 </p>
 
-Сервер выступает интеллектуальным мостом, позволяющим AI-ассистентам (таким как Claude, Cursor и др.) напрямую взаимодействовать с инструментами автоматизации Toon Boom Harmony:
-- **Интеграция с Control Center (Telnet/Batch)**: для работы с серверной инфраструктурой сцен и проектов.
-- **Harmony Python API**: для манипуляций с нодами, таймлайном и параметрами сцены.
-- **SQLite БД**: для независимого локального трекинга задач и пайплайна.
+Server ini menjadi jembatan yang memungkinkan asisten AI seperti Claude dan Cursor berinteraksi langsung dengan fitur otomasi Toon Boom Harmony:
+- **Integrasi Control Center (Telnet/Batch)**: mengelola infrastruktur server untuk scene dan project.
+- **Harmony Python API**: memanipulasi node, timeline, dan parameter scene.
+- **Database SQLite**: melacak tugas dan pipeline secara lokal, terpisah dari server.
 
-## Функциональные возможности
+## Fitur utama
 
-- **Интеграция с Control Center (Telnet и Batch)**: Безопасное создание окружений, проектов (jobs), сцен, управление версиями, блокировка сцен, а также импорт и экспорт архивных пакетов.
-- **Интеграция с Harmony Python API**: Управление локальным деревом нод, связывание портов, изменение значений атрибутов, проставление ключевых кадров на таймлайне и сохранение сцен.
-- **Управление рендерингом**: Добавление сцен в очередь Harmony Server и запуск локального рендеринга и фоновой автовекторизации рисунков.
-- **Локальный трекер задач (SQLite)**: Легковесный инструмент отслеживания статусов производства (проекты, эпизоды, сиквенсы, кадры, задачи, ресурсы, заметки) в условиях отсутствия Toon Boom Producer.
-- **Многоуровневая безопасность**: Ограничение путей файловой системы (`HARMONY_ALLOWED_ROOTS`), симуляция выполнения (dry-run по умолчанию) и токены подтверждения для опасных (деструктивных) операций.
-- **Scene Intelligence и AI Director**: разбор драматических битов и создание разных вариантов постановки.
-- **Voice & Performance**: локальный анализ WAV, пауз, энергии и высоты голоса; создание вариантов взгляда, жестов, мимики, дыхания и реакций. Это постановочные планы, а не готовая нативная анимация.
+- **Integrasi Control Center (Telnet dan Batch)**: membuat environment, project (job), dan scene; mengelola versi dan penguncian scene; serta mengimpor dan mengekspor paket arsip.
+- **Integrasi Harmony Python API**: mengelola graph node lokal, menghubungkan port, mengubah nilai atribut, membuat keyframe, dan menyimpan scene.
+- **Pengelolaan render**: memasukkan scene ke antrean Harmony Server, menjalankan render lokal, serta vektorisasi gambar di latar belakang.
+- **Pelacak produksi lokal (SQLite)**: mencatat status project, episode, sequence, frame, tugas, aset, dan catatan tanpa memerlukan Toon Boom Producer.
+- **Keamanan berlapis**: membatasi path dengan `HARMONY_ALLOWED_ROOTS`, menggunakan dry-run secara default, dan meminta token konfirmasi untuk operasi berisiko.
+- **Scene Intelligence dan AI Director**: menganalisis beat dramatik dan menyusun beberapa opsi staging.
+- **Voice & Performance**: menganalisis WAV secara lokal, termasuk jeda, energi, dan pitch, lalu menyusun opsi pandangan, gestur, ekspresi, napas, dan reaksi. Hasilnya berupa rencana akting, bukan animasi native siap pakai.
 
-## Автоматизация production-пайплайна
+## Otomasi pipeline produksi
 
 <p align="center">
   <img src="docs/images/harmony_mcp_production_ui.png" alt="Toon Boom Harmony MCP Server Production Pipeline" width="900"/>
 </p>
 
-## Быстрый старт
+## Mulai cepat
 
-### 1. Установка зависимостей и сборка
+### 1. Pasang dependensi dan build
 ```bash
 npm ci
 npm run build
@@ -44,24 +44,24 @@ python3.9 -m venv .venv-reconstruction
 .venv-reconstruction/bin/pip install -e services/reconstruction-core --no-deps
 ```
 
-### 2. Запуск тестов
+### 2. Jalankan test
 ```bash
 npm test
 npm run test:python
 ```
 
-### 3. Запуск MCP-сервера
+### 3. Jalankan MCP Server
 ```bash
 npm run start
 ```
 
-Для реконструкции видео сначала запустите отдельный CPU core:
+Untuk rekonstruksi video, jalankan CPU core terpisah terlebih dahulu:
 
 ```bash
 npm run reconstruction:core
 ```
 
-Проверяемое демо без Harmony:
+Demo yang dapat diverifikasi tanpa Harmony:
 
 ```bash
 npm run demo:reconstruction
@@ -70,13 +70,13 @@ npm run demo:ai_studio_iter2
 npm run demo:factory:phase1
 ```
 
-Демо создаёт настоящий MP4, извлекает кадры, строит уникальные векторные drawings, палитру, exposures и валидный манифест. Если Harmony не установлена, результат честно помечается `harmonyApplied: false`.
+Demo membuat file MP4, mengekstrak frame, menyusun drawing vektor unik, palet, exposure, dan manifest valid. Jika Harmony tidak terpasang, hasilnya ditandai secara eksplisit dengan `harmonyApplied: false`.
 
-Демо Iteration 2 создаёт тестовый WAV, реально измеряет его энергию и высоту, строит три варианта актёрской игры и сохраняет автономный HTML-отчёт в `output/ai_studio/iteration2_demo_report.html`.
+Demo Iteration 2 membuat WAV uji, mengukur energi dan pitch audio, menyusun tiga opsi akting, lalu menyimpan laporan HTML mandiri di `output/ai_studio/iteration2_demo_report.html`.
 
-## Как запустить мост Control Center MCP
+## Menjalankan bridge Control Center MCP
 
-Для работы в режиме Harmony Server запустите сервер сценариев Control Center на хост-машине:
+Untuk menggunakan mode Harmony Server, jalankan script server Control Center pada mesin host:
 
 **Linux / macOS**:
 ```bash
@@ -90,7 +90,7 @@ SET TOONBOOM_REMOTE_SCRIPT=1234
 Controlcenter.exe -script -tcpPort 1234
 ```
 
-Настройте параметры подключения в файле `.env`:
+Atur parameter koneksi di file `.env`:
 ```env
 HARMONY_CC_HOST=127.0.0.1
 HARMONY_CC_PORT=1234
@@ -100,33 +100,33 @@ HARMONY_ALLOW_DESTRUCTIVE=false
 ```
 
 > [!WARNING]
-> **Никогда не удаляйте и не переименовывайте пользователя `usabatch`!** Данная системная учетная запись используется внутренними службами Harmony для выполнения пакетных задач рендеринга и векторизации.
+> **Jangan menghapus atau mengganti nama pengguna `usabatch`.** Akun sistem ini digunakan layanan internal Harmony untuk tugas batch render dan vektorisasi.
 
-## Документация (на русском языке)
+## Dokumentasi utama (Bahasa Indonesia)
 
-Подробное руководство находится в папке [docs](docs/):
-- [База Знаний Курса по Риггингу (13 Уроков)](playlist_knowledge_base.md)
-- [Инструкции и Workflow Плейлиста для Агента](docs/PLAYLIST_WORKFLOWS.md)
-- [Инструкция по установке](docs/INSTALL.md)
-- [Руководство по конфигурации](docs/CONFIGURATION.md)
-- [Правила безопасности](docs/SECURITY.md)
-- [Справочник доступных инструментов (Tools)](docs/TOOLS.md)
-- [Примеры интеграции (Claude/Cursor/Codex)](docs/EXAMPLES.md)
-- [Решение проблем (Troubleshooting)](docs/TROUBLESHOOTING.md)
-- [Ограничения версий и совместимости](docs/LIMITATIONS.md)
-- [Реконструкция видео в редактируемую сцену](docs/VIDEO_RECONSTRUCTION.md)
+Panduan utama tersedia di folder [docs](docs/):
+- [Basis pengetahuan kursus rigging (13 pelajaran; belum diterjemahkan)](playlist_knowledge_base.md)
+- [Workflow playlist untuk agent (belum diterjemahkan)](docs/PLAYLIST_WORKFLOWS.md)
+- [Instalasi](docs/INSTALL.md)
+- [Konfigurasi](docs/CONFIGURATION.md)
+- [Keamanan](docs/SECURITY.md)
+- [Referensi tool](docs/TOOLS.md)
+- [Contoh integrasi (Claude/Cursor/Codex)](docs/EXAMPLES.md)
+- [Pemecahan masalah](docs/TROUBLESHOOTING.md)
+- [Batasan versi dan kompatibilitas](docs/LIMITATIONS.md)
+- [Rekonstruksi video menjadi scene yang dapat diedit](docs/VIDEO_RECONSTRUCTION.md)
 
-### Moho AI Factory — коммерческий слой
+### Moho AI Factory — materi komersial tambahan (belum diterjemahkan)
 
-- [ROADMAP.md](ROADMAP.md) — статус спринтов 1–8 и стратегия
-- [MOHO_FACTORY_v2.md](docs/MOHO_FACTORY_v2.md) — техническое описание фабрики
-- [MOHO_ACTING_INTEGRATION.md](docs/MOHO_ACTING_INTEGRATION.md) — Sprint 8 acting bridge (lip-sync, gestures, breathing, squash/stretch)
-- [HONEST_REPLACEMENT_STATUS.md](docs/HONEST_REPLACEMENT_STATUS.md) — honest analysis замены профессий (60–77% после Sprint 8 correction)
-- [SALES_OFFER.md](docs/SALES_OFFER.md) — коммерческое предложение (Starter / Studio / Pro)
-- [MONETIZATION.md](docs/MONETIZATION.md) — pricing tiers, unit economics, go-to-market
-- [COMPETITIVE_ANALYSIS.md](docs/COMPETITIVE_ANALYSIS.md) — vs Cavalry / Character Animator / TB Producer / Plask
-- [CASE_STUDY.md](docs/CASE_STUDY.md) — synthetic baseline + план real case studies
-- [COMMERCIAL_DEMO.md](docs/COMMERCIAL_DEMO.md) — сценарий коммерческого демо
-- [CLIENT_ONBOARDING.md](docs/CLIENT_ONBOARDING.md) — гайд по подключению студии-клиента
-- [PILOT_INTERVIEW_GUIDE.md](docs/PILOT_INTERVIEW_GUIDE.md) — script для первых 3 pilot-интервью
-- [QUICKSTART.md](docs/QUICKSTART.md) — Hello World шот за 30 минут
+- [ROADMAP.md](ROADMAP.md) — status sprint 1–8 dan strategi
+- [MOHO_FACTORY_v2.md](docs/MOHO_FACTORY_v2.md) — spesifikasi teknis factory
+- [MOHO_ACTING_INTEGRATION.md](docs/MOHO_ACTING_INTEGRATION.md) — bridge akting Sprint 8 (lip-sync, gestur, napas, squash/stretch)
+- [HONEST_REPLACEMENT_STATUS.md](docs/HONEST_REPLACEMENT_STATUS.md) — analisis batas otomasi pekerjaan (60–77% setelah koreksi Sprint 8)
+- [SALES_OFFER.md](docs/SALES_OFFER.md) — penawaran komersial (Starter / Studio / Pro)
+- [MONETIZATION.md](docs/MONETIZATION.md) — tingkat harga, unit economics, dan go-to-market
+- [COMPETITIVE_ANALYSIS.md](docs/COMPETITIVE_ANALYSIS.md) — perbandingan dengan Cavalry / Character Animator / TB Producer / Plask
+- [CASE_STUDY.md](docs/CASE_STUDY.md) — baseline sintetis dan rencana studi kasus nyata
+- [COMMERCIAL_DEMO.md](docs/COMMERCIAL_DEMO.md) — skenario demo komersial
+- [CLIENT_ONBOARDING.md](docs/CLIENT_ONBOARDING.md) — panduan onboarding studio klien
+- [PILOT_INTERVIEW_GUIDE.md](docs/PILOT_INTERVIEW_GUIDE.md) — panduan wawancara untuk tiga pilot pertama
+- [QUICKSTART.md](docs/QUICKSTART.md) — membuat shot Hello World dalam 30 menit

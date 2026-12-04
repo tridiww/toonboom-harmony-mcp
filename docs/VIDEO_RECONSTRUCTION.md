@@ -1,18 +1,18 @@
-# Реконструкция видео в редактируемую сцену Harmony
+# Rekonstruksi video menjadi scene Harmony yang dapat diedit
 
-## Что работает сейчас
+## Fitur yang tersedia saat ini
 
-Рабочий режим `frame_by_frame_vector` выполняет такой путь:
+Mode `frame_by_frame_vector` yang berfungsi menjalankan alur berikut:
 
-`MP4 → lossless PNG → temporal cleanup → общая палитра → дедупликация → замкнутые векторные формы → HarmonyReconstructionManifest → TVG Drawing Element → exposures`
+`MP4 → lossless PNG → temporal cleanup → palet bersama → deduplikasi → bentuk vektor tertutup → HarmonyReconstructionManifest → TVG Drawing Element → exposure`
 
-Python core работает отдельным процессом. Он не загружает OpenCV и кадры в Node.js. Большие файлы остаются в `RECONSTRUCTION_CACHE_ROOT`; MCP возвращает только статус, метрики и пути.
+Python core berjalan sebagai proses terpisah. OpenCV dan frame tidak dimuat ke Node.js. File besar disimpan di `RECONSTRUCTION_CACHE_ROOT`; MCP hanya mengembalikan status, metrik, dan path.
 
-Готовый JSON-манифест не считается готовой сценой. Поле `realSceneCreated: true` появляется только после того, как Harmony Python DOM сохранил сцену, повторно открыл её, подтвердил TVG element, непустые drawings, палитру, exposures, READ/Composite/Display/Write и создал настоящий preview render.
+Manifest JSON yang selesai dibuat belum otomatis berarti scene siap digunakan. `realSceneCreated: true` hanya ditetapkan setelah Harmony Python DOM menyimpan dan membuka ulang scene, memverifikasi elemen TVG, drawing yang tidak kosong, palet, exposure, node READ/Composite/Display/Write, dan preview render yang nyata.
 
-## Установка
+## Instalasi
 
-Нужны Node.js 20+, Python 3.9–3.12 и FFmpeg. Для базового CPU-пути CUDA не нужна.
+Persyaratannya Node.js 20+, Python 3.9–3.12, dan FFmpeg. Jalur CPU dasar tidak memerlukan CUDA.
 
 ```bash
 npm ci
@@ -22,24 +22,24 @@ python3.9 -m venv .venv-reconstruction
 .venv-reconstruction/bin/pip install -e services/reconstruction-core --no-deps
 ```
 
-Запуск core и MCP в разных терминалах:
+Jalankan core dan MCP di terminal terpisah:
 
 ```bash
 npm run reconstruction:core
 npm start
 ```
 
-Для удалённого core задайте `RECONSTRUCTION_CORE_URL` у MCP. Пути `videoPath` и `manifestPath` должны указывать на одно и то же контролируемое shared storage на обеих машинах; передача больших кадров через MCP намеренно не реализована.
+Untuk core jarak jauh, atur `RECONSTRUCTION_CORE_URL` pada MCP. `videoPath` dan `manifestPath` harus mengarah ke shared storage terkontrol yang sama di kedua mesin. Pengiriman frame berukuran besar melalui MCP memang tidak disediakan.
 
-Проверка core:
+Pemeriksaan core:
 
 ```bash
 curl http://127.0.0.1:8765/health
 ```
 
-## Пример MCP
+## Contoh MCP
 
-Сначала безопасный полный dry-run. Он действительно декодирует видео и создаёт валидный манифест, но не меняет Harmony:
+Mulai dengan dry-run penuh yang aman. Proses ini benar-benar mendekode video dan membuat manifest valid, tetapi tidak mengubah Harmony:
 
 ```json
 {
@@ -56,7 +56,7 @@ curl http://127.0.0.1:8765/health
 }
 ```
 
-Для настоящего применения нужна существующая тестовая `.xstage` и отдельный новый каталог результата. Исходная сцена не меняется:
+Untuk menerapkan hasil sungguhan, siapkan file `.xstage` uji dan direktori output baru yang terpisah. Scene sumber tidak akan diubah:
 
 ```json
 {
@@ -73,9 +73,9 @@ curl http://127.0.0.1:8765/health
 }
 ```
 
-Выходной каталог должен отсутствовать или быть пустым. Компилятор копирует `.xstage`, `elements`, `palette-library` и `audio`, затем работает только с копией.
+Direktori output harus belum ada atau kosong. Compiler menyalin `.xstage`, `elements`, `palette-library`, dan `audio`, lalu hanya bekerja pada salinannya.
 
-## Проверка на машине с Harmony
+## Verifikasi pada mesin dengan Harmony
 
 ```bash
 export HARMONY_PYTHON_PACKAGES="/path/to/Harmony/python-packages"
@@ -85,39 +85,39 @@ export HARMONY_INTEGRATION_OUTPUT="/allowed/output/integration/scene.xstage"
 npm run reconstruction:core
 ```
 
-В другом терминале с теми же переменными:
+Di terminal lain dengan environment variable yang sama:
 
 ```bash
 npm run test:harmony-integration
-# либо тот же harness через pytest:
+# atau jalankan harness yang sama melalui pytest:
 npm run test:python -- -m integration
 ```
 
-Harness сначала получает capability matrix через `detect`, затем применяет манифест к безопасной копии, повторно открывает сцену, проверяет нативные drawings, палитру, exposures и связи нод. После этого документированный `HarmonyRenderHandler` создаёт 1–3 PNG через callback rendered Cel, а reconstruction core проверяет сигнатуру, размеры и простые метрики различия. Интеграционный pytest пропускается, если переменные не заданы. Это не фиктивный успех: без установленной и лицензированной Harmony нативный TVG не считается проверенным.
+Harness terlebih dahulu mengambil capability matrix melalui `detect`, lalu menerapkan manifest ke salinan yang aman, membuka ulang scene, dan memeriksa drawing native, palet, exposure, serta koneksi node. Setelah itu, `HarmonyRenderHandler` yang terdokumentasi membuat 1–3 PNG melalui callback rendered Cel; reconstruction core memeriksa signature, dimensi, dan metrik perbedaan dasar. Integration pytest akan dilewati jika environment variable belum diatur. Ini bukan keberhasilan simulasi: tanpa Harmony berlisensi yang terpasang, TVG native tidak dianggap terverifikasi.
 
-Минимально требуемые возможности установленной версии: `session`, `open_project`, `close_project`, `DrawingAccess`, `BezierPath`, `DrawingVectorColour` и `project.create_render_handler`. Фактические версия продукта, путь приложения, версия Python и доступность каждого API печатаются в JSON результата. `ExportOGLFramesSettings` не используется внешним harness, потому что официальная документация ограничивает OGL export внутренним Python процессом Harmony.
+Kapabilitas minimum yang diperlukan dari versi terpasang: `session`, `open_project`, `close_project`, `DrawingAccess`, `BezierPath`, `DrawingVectorColour`, dan `project.create_render_handler`. Versi produk, path aplikasi, versi Python, dan ketersediaan setiap API dicantumkan dalam JSON hasil. `ExportOGLFramesSettings` tidak digunakan oleh harness eksternal karena dokumentasi resmi membatasi OGL export ke proses Python internal Harmony.
 
-## Безопасность
+## Keamanan
 
-- Все пути MCP проходят `HARMONY_ALLOWED_ROOTS`, проверку границ каталога и реальных путей символических ссылок.
-- Исходное видео нельзя использовать как выходной проект.
-- Core запускает FFmpeg только массивом аргументов. Путь к бинарнику берётся из настроенного окружения сервиса, а не из MCP-запроса.
-- Манифест валидируется Pydantic и Zod. Harmony bridge принимает только фиксированную команду и типизированные данные; произвольный Python или QtScript запрещён.
-- Реальное применение требует глобального `HARMONY_ALLOW_DESTRUCTIVE=true` и точной фразы подтверждения.
-- На macOS перед загрузкой Harmony Python packages выполняется Gatekeeper assessment. Bundle с недействительной или сторонней подписью отклоняется без запуска executable.
+- Semua path MCP diperiksa terhadap `HARMONY_ALLOWED_ROOTS`, batas direktori, dan target nyata symbolic link.
+- Video sumber tidak boleh dijadikan project output.
+- Core menjalankan FFmpeg hanya dengan array argumen. Path binary berasal dari environment service, bukan dari permintaan MCP.
+- Manifest divalidasi dengan Pydantic dan Zod. Harmony bridge hanya menerima command tetap dan data bertipe; Python atau QtScript arbitrer tidak diizinkan.
+- Penerapan nyata memerlukan `HARMONY_ALLOW_DESTRUCTIVE=true` secara global dan frasa konfirmasi yang persis.
+- Di macOS, Gatekeeper memeriksa Harmony Python packages sebelum dimuat. Bundle dengan signature tidak valid atau dari pihak lain ditolak tanpa menjalankan executable.
 
-## Ограничения
+## Batasan
 
-- Гарантирован только `frame_by_frame_vector` для простых 2D-роликов с плоскими цветами и чёткими контурами.
-- Цветовые области создаются в Colour Art как замкнутые формы. Центровые Line Art strokes пока не восстанавливаются.
-- Отверстия внутри сложных форм и прозрачный фон обрабатываются ограниченно.
-- `clean_frame_by_frame`, `hybrid` и `clean_rig` намеренно возвращают `UNSUPPORTED_BY_VERSION`, пока базовый путь не проверен в настоящей Harmony.
-- Preview render и простое сравнение реализованы, но считаются доказательством только после настоящего запуска в лицензированной Harmony.
+- Hanya `frame_by_frame_vector` yang dijamin untuk video 2D sederhana dengan warna rata dan kontur yang jelas.
+- Area warna dibuat sebagai bentuk tertutup di Colour Art. Garis tengah Line Art belum direkonstruksi.
+- Lubang di dalam bentuk kompleks dan latar transparan hanya didukung secara terbatas.
+- `clean_frame_by_frame`, `hybrid`, dan `clean_rig` sengaja mengembalikan `UNSUPPORTED_BY_VERSION` sampai jalur dasar diverifikasi pada Harmony nyata.
+- Preview render dan perbandingan dasar tersedia, tetapi baru dianggap bukti setelah dijalankan pada Harmony berlisensi.
 
-## Решение проблем
+## Pemecahan masalah
 
-- `FFmpeg не найден`: установите `ffmpeg` и задайте `FFMPEG_PATH`/`FFPROBE_PATH` в окружении Python core.
-- `RECONSTRUCTION_CORE_UNAVAILABLE`: запустите `npm run reconstruction:core` и проверьте `RECONSTRUCTION_CORE_URL`.
-- `PYTHON_API_UNAVAILABLE`: задайте `HARMONY_PYTHON_PACKAGES` от установленной Harmony.
-- Ошибка лицензии Harmony: исправьте лицензию; система не переключится в mock и не объявит сцену готовой.
-- GPU отсутствует: это нормально для текущего CPU-пути. `/health` покажет `cudaDeviceCount: 0`.
+- `FFmpeg не найден` (FFmpeg tidak ditemukan): pasang `ffmpeg`, lalu atur `FFMPEG_PATH`/`FFPROBE_PATH` di environment Python core.
+- `RECONSTRUCTION_CORE_UNAVAILABLE`: jalankan `npm run reconstruction:core` dan periksa `RECONSTRUCTION_CORE_URL`.
+- `PYTHON_API_UNAVAILABLE`: atur `HARMONY_PYTHON_PACKAGES` ke lokasi paket dari instalasi Harmony.
+- Error lisensi Harmony: perbaiki lisensi. Sistem tidak akan beralih ke mock atau menyatakan scene siap.
+- GPU tidak tersedia: ini normal untuk jalur CPU saat ini. `/health` akan menampilkan `cudaDeviceCount: 0`.

@@ -1,10 +1,10 @@
-# Примеры интеграции и использования
+# Contoh integrasi dan penggunaan
 
-Ниже приведены шаблоны конфигурации для интеграции MCP-сервера в ваши редакторы и агенты.
+Berikut contoh konfigurasi untuk mengintegrasikan MCP server ke editor dan agent.
 
-## 1. Конфигурация Claude Desktop
+## 1. Konfigurasi Claude Desktop
 
-Добавьте следующую запись в ваш файл `claude_desktop_config.json` (находится по пути `~/Library/Application Support/Claude/claude_desktop_config.json` на macOS или `%APPDATA%\Claude\claude_desktop_config.json` на Windows):
+Tambahkan konfigurasi berikut ke `claude_desktop_config.json` (di macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; di Windows: `%APPDATA%\Claude\claude_desktop_config.json`):
 
 ```json
 {
@@ -22,23 +22,23 @@
 }
 ```
 
-## 2. Настройка Cursor IDE
+## 2. Konfigurasi Cursor IDE
 
-В настройках Cursor перейдите в раздел **Features -> MCP**, нажмите кнопку **+ Add New MCP Server**:
+Di pengaturan Cursor, buka **Features -> MCP**, lalu klik **+ Add New MCP Server**:
 - **Name**: `toonboom-harmony`
 - **Type**: `stdio`
 - **Command**: `node /Users/romanmolodyko/Documents/toon-boom-harmony-mcp/dist/index.js`
 
-## 3. Пример сценария работы: Получение списка сцен из Control Center
+## 3. Contoh alur: mengambil daftar scene dari Control Center
 
-Схема вызовов и обмена данными при выполнении запроса `harmony.cc.list_scenes`:
+Urutan pemanggilan dan pertukaran data untuk permintaan `harmony.cc.list_scenes`:
 
-1. Сервер генерирует тело Qt Script:
+1. Server membuat isi Qt Script:
    ```javascript
    var env = ControlCentre.environment("MyEnv");
    var job = ControlCentre.job(env, "MyJob");
    var sceneList = ControlCentre.scenes(job);
-   // вывод результатов внутри тегов [RESULT]
+  // output hasil di dalam tag [RESULT]
    ```
-2. Отправляет команду на `localhost:1234` по протоколу TCP.
-3. Разбирает полученную строку `[RESULT]` и возвращает список сцен в формате JSON.
+2. Server mengirim perintah melalui TCP ke `localhost:1234`.
+3. Server mem-parsing string `[RESULT]` dan mengembalikan daftar scene dalam format JSON.

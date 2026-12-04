@@ -1,31 +1,31 @@
-# Правила безопасности
+# Panduan keamanan
 
-Для защиты от несанкционированного удаления баз данных, стирания сцен или атак на файловую систему хоста через некорректно сформулированные промпты AI-агентов, MCP-сервер Harmony внедряет строгие правила безопасности.
+Untuk mencegah penghapusan database atau scene tanpa izin serta penyalahgunaan filesystem host akibat prompt AI yang tidak tepat, Harmony MCP Server menerapkan kontrol keamanan yang ketat.
 
-## 1. Песочница путей (`HARMONY_ALLOWED_ROOTS`)
+## 1. Sandbox path (`HARMONY_ALLOWED_ROOTS`)
 
-Любая операция, запрашивающая пути к файлам (например, открытие проекта `.xstage`, импорт растровых ресурсов, указание путей вывода рендеринга), проходит проверку:
-- Путь приводится к абсолютному каноническому виду, исключая трюки обхода директорий (`../`).
-- Итоговый путь должен начинаться с одной из разрешенных корневых директорий, перечисленных в `HARMONY_ALLOWED_ROOTS`.
-- Попытка доступа к запрещенным папкам блокируется с ошибкой `PATH_NOT_ALLOWED`.
+Setiap operasi yang menggunakan path file (misalnya membuka project `.xstage`, mengimpor aset raster, atau menentukan output render) akan divalidasi:
+- Path diubah ke bentuk absolut dan kanonis untuk mencegah traversal direktori seperti `../`.
+- Path akhir harus berada di bawah salah satu root yang tercantum dalam `HARMONY_ALLOWED_ROOTS`.
+- Akses ke direktori yang tidak diizinkan ditolak dengan error `PATH_NOT_ALLOWED`.
 
-## 2. Защита от инъекций команд
+## 2. Perlindungan dari command injection
 
-- Сервер **никогда** не выполняет сырые строки команд в оболочке (shell).
-- Все запуски внешних процессов (например, утилиты `Controlcenter`, `HarmonyPremium` и `python`) осуществляются с помощью методов Node.js `execFile` или `spawn` с передачей параметров в виде массива аргументов. Это исключает разделение аргументов и инъекцию шелл-кода.
+- Server **tidak pernah** menjalankan string perintah mentah melalui shell.
+- Proses eksternal seperti `Controlcenter`, `HarmonyPremium`, dan `python` dijalankan dengan Node.js `execFile` atau `spawn`, menggunakan array argumen. Cara ini mencegah pemisahan argumen yang tidak diinginkan dan injeksi shell.
 
-## 3. Деструктивные действия
+## 3. Operasi destruktif
 
-Опасные действия, классифицируемые как деструктивные (удаление узлов графа, переименование сцен в базе, создание администраторов):
-- По умолчанию выключены, если переменная `HARMONY_ALLOW_DESTRUCTIVE` не равна `true`.
-- Требуют передачи параметров `confirm: true` и точной строки подтверждения `"Я понимаю, что это действие изменит базу данных Harmony"`.
+Operasi berisiko seperti menghapus node graph, mengganti nama scene di database, atau membuat administrator:
+- Dinonaktifkan secara default kecuali `HARMONY_ALLOW_DESTRUCTIVE` bernilai `true`.
+- Memerlukan `confirm: true` dan teks konfirmasi yang persis: `"Я понимаю, что это действие изменит базу данных Harmony"`.
 
-## 4. Режим симуляции (Dry-Run)
+## 4. Mode simulasi (Dry-Run)
 
-- Все инструменты создания и изменения сущностей поддерживают параметр симуляции выполнения `dryRun`.
-- Состояние по умолчанию контролируется переменной `HARMONY_DRY_RUN_DEFAULT` (рекомендуется выставлять в `true`).
+- Semua tool yang membuat atau mengubah entitas mendukung parameter simulasi `dryRun`.
+- Nilai default dikendalikan oleh `HARMONY_DRY_RUN_DEFAULT`; demi keamanan, disarankan `true`.
 
-## 5. Аудит операций
+## 5. Audit operasi
 
-- Все поступающие запросы от агента, их параметры и результаты выполнения пишутся в структурированном JSONL-виде в файл логов в папке `HARMONY_LOG_DIR`.
-- Параметры паролей и секретных токенов автоматически маскируются перед записью в лог-файл.
+- Semua permintaan dari agent, parameter, dan hasil eksekusi dicatat sebagai JSONL terstruktur di folder `HARMONY_LOG_DIR`.
+- Parameter password dan token rahasia disamarkan sebelum ditulis ke log.

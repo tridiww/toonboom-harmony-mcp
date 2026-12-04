@@ -1,10 +1,10 @@
-# Настройка автоматизации Harmony Server
+# Menyiapkan otomasi Harmony Server
 
-Для активации всех сетевых возможностей управления базами данных Harmony Server должен быть настроен для приема удаленных запросов сценариев.
+Untuk mengaktifkan seluruh fitur jaringan Harmony Server, konfigurasikan server agar menerima permintaan script jarak jauh.
 
-## 1. Запуск сервера скриптов
+## 1. Menjalankan script server
 
-Вы можете запустить Control Center в режиме TCP-сервера скриптов на хост-машине базы данных следующим образом:
+Jalankan Control Center sebagai script server TCP pada host database:
 
 **Linux / macOS**:
 ```bash
@@ -18,15 +18,15 @@ SET TOONBOOM_REMOTE_SCRIPT=1234
 Controlcenter.exe -script -tcpPort 1234
 ```
 
-## 2. Открытие портов в брандмауэре
+## 2. Membuka port di firewall
 
-Убедитесь, что порт `1234` открыт в вашей локальной сети для возможности отправки Telnet-команд от MCP-сервера в Control Center.
-- Стандартный порт управления БД — `5678`.
-- Порт обмена сообщениями с клиентами — `5680`.
-- Ограничивайте доступ к этим портам рамками доверенной сети вашей студии.
+Pastikan port `1234` terbuka di jaringan lokal agar MCP server dapat mengirim perintah Telnet ke Control Center.
+- Port default untuk pengelolaan database adalah `5678`.
+- Port komunikasi klien adalah `5680`.
+- Batasi akses ke port tersebut hanya dari jaringan studio yang tepercaya.
 
-## 3. Пользователь `usabatch`
+## 3. Pengguna `usabatch`
 
 > [!WARNING]
-> Пользователь `usabatch` является служебной административной учетной записью Toon Boom по умолчанию, необходимой для выполнения фоновых задач векторизации и рендеринга.
-> - **Никогда не удаляйте и не переименовывайте usabatch**, так как это полностью нарушит работу очередей пакетного рендеринга.
+> Pengguna `usabatch` adalah akun administratif layanan bawaan Toon Boom yang diperlukan untuk tugas vektorisasi dan render di latar belakang.
+> - **Jangan menghapus atau mengganti nama `usabatch`**, karena antrean batch render dapat berhenti berfungsi.

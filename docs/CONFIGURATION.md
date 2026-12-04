@@ -1,54 +1,54 @@
-# Руководство по конфигурации
+# Panduan konfigurasi
 
-Настройка MCP-сервера Harmony производится с помощью переменных окружения (или файла `.env` в корневой папке проекта).
+Konfigurasi Harmony MCP Server dilakukan melalui environment variable atau file `.env` di root project.
 
-## Справочник переменных конфигурации
+## Referensi environment variable
 
-| Имя переменной | Описание | Значение по умолчанию |
+| Environment variable | Deskripsi | Nilai default |
 |---|---|---|
-| `HARMONY_INSTALL` | Корневой каталог установки Toon Boom Harmony. | Определяется автоматически по ОС. |
-| `HARMONY_CC_BIN` | Полный путь к исполняемому файлу Control Center. | Определяется автоматически во внутренней bin. |
-| `HARMONY_BIN` | Полный путь к исполняемому файлу HarmonyPremium. | Определяется автоматически во внутренней bin. |
-| `HARMONY_PYTHON_PACKAGES` | Путь к директории \`python-packages\` Harmony. | Определяется автоматически во внутренней lib. |
-| `HARMONY_CC_HOST` | Хост сервера скриптов Control Center. | `127.0.0.1` |
-| `HARMONY_CC_PORT` | TCP-порт сервера скриптов Control Center. | `1234` |
-| `HARMONY_CC_USER` | Имя пользователя базы данных для скриптов. | `usabatch` |
-| `HARMONY_SCRIPT_TIMEOUT_MS`| Время таймаута для подпроцессов и Telnet. | `10000` (10 секунд) |
-| `HARMONY_DRY_RUN_DEFAULT` | Включает симуляцию (dry-run) по умолчанию. | `true` (Рекомендуется для безопасности) |
-| `HARMONY_ALLOW_DESTRUCTIVE` | Разрешает опасные/деструктивные действия. | `false` |
-| `HARMONY_ALLOW_RAW_SCRIPTS` | Разрешает запуск сырых Qt-скриптов. | `false` |
-| `HARMONY_ALLOWED_ROOTS` | Разрешенные папки для файловых операций. | Каталог проекта, `/tmp` |
-| `HARMONY_LOG_DIR` | Папка для хранения структурированных логов. | `./logs` |
+| `HARMONY_INSTALL` | Root instalasi Toon Boom Harmony. | Dideteksi otomatis berdasarkan OS. |
+| `HARMONY_CC_BIN` | Path lengkap ke executable Control Center. | Dideteksi otomatis di direktori bin internal. |
+| `HARMONY_BIN` | Path lengkap ke executable HarmonyPremium. | Dideteksi otomatis di direktori bin internal. |
+| `HARMONY_PYTHON_PACKAGES` | Path ke direktori `python-packages` Harmony. | Dideteksi otomatis di direktori lib internal. |
+| `HARMONY_CC_HOST` | Host Control Center script server. | `127.0.0.1` |
+| `HARMONY_CC_PORT` | Port TCP Control Center script server. | `1234` |
+| `HARMONY_CC_USER` | Nama pengguna database untuk script. | `usabatch` |
+| `HARMONY_SCRIPT_TIMEOUT_MS`| Batas waktu untuk subprocess dan Telnet. | `10000` (10 detik) |
+| `HARMONY_DRY_RUN_DEFAULT` | Mengaktifkan dry-run secara default. | `true` (disarankan demi keamanan) |
+| `HARMONY_ALLOW_DESTRUCTIVE` | Mengizinkan operasi berisiko/destruktif. | `false` |
+| `HARMONY_ALLOW_RAW_SCRIPTS` | Mengizinkan eksekusi Qt Script mentah. | `false` |
+| `HARMONY_ALLOWED_ROOTS` | Direktori yang diizinkan untuk operasi file. | Direktori project, `/tmp` |
+| `HARMONY_LOG_DIR` | Direktori untuk log terstruktur. | `./logs` |
 
-## Провайдеры Moho Production v3
+## Provider Moho Production v3
 
-Для production-запуска выбор провайдеров и лимит генерации задаются явно:
+Untuk menjalankan production, pilih provider dan batas generasi secara eksplisit:
 
-| Переменная | Допустимые значения | Назначение |
+| Environment variable | Nilai yang diizinkan | Fungsi |
 |---|---|---|
-| `MOHO_PLANNER_PROVIDER` | `openrouter`, `anthropic` | План рига и анимации. |
-| `MOHO_ARTWORK_PROVIDER` | `openrouter`, `openai` | Анализ и восстановление плоского арта. |
-| `MOHO_MAX_IMAGE_CALLS_PER_SHOT` | Целое число больше нуля, например `24` | Жёсткий лимит генераций изображений на один шот. |
+| `MOHO_PLANNER_PROVIDER` | `openrouter`, `anthropic` | Perencanaan rig dan animasi. |
+| `MOHO_ARTWORK_PROVIDER` | `openrouter`, `openai` | Analisis dan rekonstruksi artwork flat. |
+| `MOHO_MAX_IMAGE_CALLS_PER_SHOT` | Bilangan bulat positif, misalnya `24` | Batas maksimum generasi gambar per shot. |
 
-Если выбран `openrouter`, нужен `OPENROUTER_API_KEY`. Модели планирования и
-анализа обязаны оканчиваться на `:free`. Для изображений задаётся
-`MOHO_OPENROUTER_IMAGE_MODEL`: бесплатная модель принимается сразу, а платная
-только при явном `MOHO_ALLOW_PAID_OPENROUTER_IMAGE=true`. Лимит
-`MOHO_MAX_IMAGE_CALLS_PER_SHOT` продолжает ограничивать число генераций.
+Jika memilih `openrouter`, siapkan `OPENROUTER_API_KEY`. Model perencanaan dan
+analisis harus menggunakan akhiran `:free`. Atur model gambar melalui
+`MOHO_OPENROUTER_IMAGE_MODEL`: model gratis dapat digunakan langsung, sedangkan
+model berbayar hanya diizinkan jika `MOHO_ALLOW_PAID_OPENROUTER_IMAGE=true`.
+Batas `MOHO_MAX_IMAGE_CALLS_PER_SHOT` tetap membatasi jumlah generasi.
 
-Если для арта выбран `openai`, нужен `OPENAI_API_KEY`. Это единственный режим,
-в котором Production v3 разрешает платную генерацию изображений. Модели задаются
-через `MOHO_OPENAI_VISION_MODEL` и `MOHO_OPENAI_IMAGE_MODEL`.
+Jika memilih `openai` untuk artwork, siapkan `OPENAI_API_KEY`. Ini satu-satunya
+mode yang mengizinkan generasi gambar berbayar di Production v3. Model diatur
+melalui `MOHO_OPENAI_VISION_MODEL` dan `MOHO_OPENAI_IMAGE_MODEL`.
 
-Если для планирования выбран `anthropic`, нужен `ANTHROPIC_API_KEY`; модель
-задаётся через `MOHO_CLAUDE_MODEL`. Сервер проверяет выбор, ключи и лимит до
-первого сетевого запроса и не переходит на другой провайдер автоматически.
+Jika memilih `anthropic` untuk perencanaan, siapkan `ANTHROPIC_API_KEY`; model
+diatur melalui `MOHO_CLAUDE_MODEL`. Server memvalidasi pilihan, key, dan batas
+sebelum permintaan jaringan pertama. Server tidak otomatis beralih ke provider lain.
 
-## Автоматическое обнаружение путей (Path Auto-Detection)
+## Deteksi path otomatis (Path Auto-Detection)
 
-При запуске сервер сканирует стандартные папки операционной системы:
-- **macOS**: Ищет каталоги внутри `/Applications/Toon Boom Harmony * Premium/` и извлекает бинарные папки из структуры `.app`.
-- **Windows**: Сканирует каталог `C:\Program Files\Toon Boom Animation\Toon Boom Harmony * Premium` и нацеливается на `win64/bin`.
-- **Linux**: Ищет исполняемые файлы в `/usr/local/ToonBoomAnimation/harmony_*`.
+Saat dijalankan, server memindai direktori standar sistem operasi:
+- **macOS**: mencari direktori di `/Applications/Toon Boom Harmony * Premium/` dan menemukan folder binary di dalam struktur `.app`.
+- **Windows**: memindai `C:\Program Files\Toon Boom Animation\Toon Boom Harmony * Premium` dan mencari binary di `win64/bin`.
+- **Linux**: mencari executable di `/usr/local/ToonBoomAnimation/harmony_*`.
 
-Если на вашей студии используются нестандартные пути, задайте значения переменных `HARMONY_INSTALL` или конкретные пути к бинарным файлам в файле `.env` для переопределения автоматических настроек.
+Jika studio menggunakan path khusus, atur `HARMONY_INSTALL` atau path spesifik ke binary di `.env` untuk mengganti hasil deteksi otomatis.
